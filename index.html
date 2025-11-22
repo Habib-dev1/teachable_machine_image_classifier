@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teachable Machine-Style Image Classifier</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.18.0/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-vis@1.5.1/dist/tf-vis.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.0"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Teachable Machine-Style Image Classifier</h1>
+            <p>Create custom image classification models with your own data</p>
+        </header>
+
+        <div class="app-container">
+            <!-- Class Management Section -->
+            <section id="class-management" class="section">
+                <h2>1. Create Classes & Upload Images</h2>
+                <div class="class-controls">
+                    <input type="text" id="class-name" placeholder="Enter class name">
+                    <button id="add-class">Add Class</button>
+                </div>
+                <div id="classes-container" class="classes-container"></div>
+            </section>
+
+            <!-- Training Section -->
+            <section id="training-section" class="section">
+                <h2>2. Train Models</h2>
+                <div class="training-controls">
+                    <button id="train-all">Train All Models</button>
+                    <button id="train-lr">Train Logistic Regression</button>
+                    <button id="train-rf">Train Random Forest</button>
+                    <button id="train-cnn">Train CNN</button>
+                </div>
+                <div id="training-progress" class="training-progress">
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                        <span id="progress-text">0%</span>
+                    </div>
+                    <div id="training-status">Ready to train</div>
+                </div>
+            </section>
+
+            <!-- Evaluation Section -->
+            <section id="evaluation-section" class="section">
+                <h2>3. Model Evaluation</h2>
+                <div id="evaluation-results" class="evaluation-results">
+                    <div class="model-results">
+                        <h3>Logistic Regression</h3>
+                        <div class="metrics" id="lr-metrics">Not trained yet</div>
+                        <div class="confusion-matrix" id="lr-confusion"></div>
+                    </div>
+                    <div class="model-results">
+                        <h3>Random Forest</h3>
+                        <div class="metrics" id="rf-metrics">Not trained yet</div>
+                        <div class="confusion-matrix" id="rf-confusion"></div>
+                    </div>
+                    <div class="model-results">
+                        <h3>CNN</h3>
+                        <div class="metrics" id="cnn-metrics">Not trained yet</div>
+                        <div class="confusion-matrix" id="cnn-confusion"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testing Section -->
+            <section id="testing-section" class="section">
+                <h2>4. Test Models</h2>
+                <div class="testing-controls">
+                    <div class="test-option">
+                        <h3>Upload Image</h3>
+                        <input type="file" id="test-image-upload" accept="image/*">
+                        <div id="uploaded-image-preview" class="image-preview"></div>
+                    </div>
+                    <div class="test-option">
+                        <h3>Webcam</h3>
+                        <button id="start-webcam">Start Webcam</button>
+                        <button id="capture-image" disabled>Capture</button>
+                        <div id="webcam-container" class="webcam-container">
+                            <video id="webcam" autoplay playsinline></video>
+                            <canvas id="webcam-canvas" style="display: none;"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div id="prediction-results" class="prediction-results">
+                    <div class="model-prediction">
+                        <h3>Logistic Regression</h3>
+                        <div id="lr-prediction" class="prediction-output">No prediction</div>
+                    </div>
+                    <div class="model-prediction">
+                        <h3>Random Forest</h3>
+                        <div id="rf-prediction" class="prediction-output">No prediction</div>
+                    </div>
+                    <div class="model-prediction">
+                        <h3>CNN</h3>
+                        <div id="cnn-prediction" class="prediction-output">No prediction</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data/dataset-manager.js"></script>
+    <script src="js/trainers/logistic-regression-trainer.js"></script>
+    <script src="js/trainers/random-forest-trainer.js"></script>
+    <script src="js/trainers/cnn-trainer.js"></script>
+    <script src="js/models/model-manager.js"></script>
+    <script src="js/inference/predictor.js"></script>
+    <script src="js/ui/class-manager.js"></script>
+    <script src="js/ui/training-ui.js"></script>
+    <script src="js/ui/webcam.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
